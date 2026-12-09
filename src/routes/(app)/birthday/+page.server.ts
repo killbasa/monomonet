@@ -1,13 +1,13 @@
-import { getFileEntries } from '$lib/server/utils';
-import type { PageServerLoad } from './$types';
+import { getFileEntries } from '#lib/server/utils.js';
 import { resolve } from '$app/paths';
+import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {
 	const files = await getFileEntries([
 		{
 			name: '../',
 			type: 'directory',
-			href: resolve('/'),
+			href: resolve('/(app)'),
 		},
 		{
 			name: 'birthday_2024.html',

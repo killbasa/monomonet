@@ -44,8 +44,8 @@ function smooch(): void {
 
 	const scale = randomInt(6, 10) / 10;
 	const deg = randomInt(0, 5) * 15;
-	const height = Math.floor(parseInt(kissImg.height.toString()) * scale);
-	const width = Math.floor(parseInt(kissImg.width.toString()) * scale);
+	const height = Math.floor(parseInt(kissImg.height.toString(), 10) * scale);
+	const width = Math.floor(parseInt(kissImg.width.toString(), 10) * scale);
 
 	kiss.style.scale = `${scale}`;
 	kiss.style.rotate = `${deg}deg`;

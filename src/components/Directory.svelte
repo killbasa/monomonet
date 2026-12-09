@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { formatTimestamp } from '$lib/client/utils';
-	import type { ResolvedFileItem } from './types';
+	import { formatTimestamp } from '#lib/client/utils.js';
 	import { page } from '$app/state';
+	import type { ResolvedFileItem } from './types';
 
 	let { files }: { files: ResolvedFileItem[] } = $props();
 </script>
@@ -19,7 +19,7 @@
 			</tr>
 		</thead>
 		<tbody>
-			{#each files.filter((f) => !f.hidden) as file}
+			{#each files.filter((f) => !f.hidden) as file, i (i)}
 				<tr>
 					<td class="name">
 						{#if file.type === 'directory'}
@@ -46,8 +46,10 @@
 		</tbody>
 	</table>
 	<hr />
-	<div style="display:flex; gap: 0.5rem;">
+	<div style="display: flex; gap: 0.5rem;">
 		this is a fansite -
-		<a href="https://github.com/killbasa/monomonet" target="_blank">source code</a>
+		<a href="https://github.com/killbasa/monomonet" target="_blank"
+			>source code</a
+		>
 	</div>
 </div>

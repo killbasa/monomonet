@@ -1,1 +1,1 @@
-npx lint-staged
+mise exec -- yarn lint-staged

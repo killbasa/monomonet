@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { setupSmooches } from '$assets/bday2024/lib/sounds';
-	import { setupButtonImage } from '$assets/bday2024/lib/buttons';
 	import { onMount } from 'svelte';
-	import type { LayoutProps } from './$types';
+	import { setupButtonImage } from '#assets/bday2024/lib/buttons.js';
+	import { setupSmooches } from '#assets/bday2024/lib/sounds.js';
 	import { resolve } from '$app/paths';
+	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 
@@ -43,7 +43,7 @@
 
 <main>
 	<div id="sidebar">
-		<div style="display: flex; align-items: center">
+		<div style="display: flex; align-items: center;">
 			<img
 				class="spinning-flower-image"
 				src="/bday2024/images/spinning_flower.gif"
@@ -51,8 +51,12 @@
 				height="50px"
 				alt="Spinning flower"
 			/>
-			<a href={resolve('/')}>
-				<img src="/bday2024/images/monolove.webp" width="150px" alt="Mono love" />
+			<a href={resolve('/(app)')}>
+				<img
+					src="/bday2024/images/monolove.webp"
+					width="150px"
+					alt="Mono love"
+				/>
 			</a>
 			<img
 				class="spinning-flower-image"
@@ -75,10 +79,11 @@
 
 	{@render children()}
 
-	<div style="position: fixed; bottom: -10px; right: 0">
+	<div style="position: fixed; bottom: -10px; right: 0;">
 		<button
 			id="cibo-audio-button"
-			style="background: transparent; border: none; cursor: pointer"
+			type="button"
+			style="background: transparent; border: none; cursor: pointer;"
 		>
 			<img src="/bday2024/ui/cibo_peek.png" width="150px" alt="Cibo Peek" />
 		</button>

@@ -9,48 +9,46 @@
 		"type": "git",
 		"url": "https://github.com/killbasa/monomonet.git"
 	},
+	"imports": {
+		"#assets/*": "./src/assets/*",
+		"#components/*": "./src/components/*",
+		"#lib/*.js": "./src/lib/*.js",
+		"#routes/*": "./src/routes/*"
+	},
 	"scripts": {
 		"build": "vite build",
 		"dev": "vite dev",
 		"preview": "vite preview",
 		"sync": "svelte-kit sync",
 		"check": "yarn sync && svelte-check --tsconfig ./tsconfig.json",
-		"lint": "eslint --fix",
-		"format": "prettier --write .",
+		"lint": "biome check .",
+		"lint:fix": "biome check --write .",
 		"prepare": "husky"
 	},
 	"devDependencies": {
-		"@killbasa/eslint-config": "^3.1.6",
-		"@sveltejs/adapter-cloudflare": "^7.2.6",
-		"@sveltejs/kit": "^2.50.2",
-		"@sveltejs/vite-plugin-svelte": "^6.2.4",
-		"@types/node": "^25.2.1",
-		"eslint": "9.39.2",
-		"eslint-config-prettier": "^10.1.8",
+		"@biomejs/biome": "2.6.10",
+		"@sveltejs/adapter-cloudflare": "^10.0.0",
+		"@sveltejs/kit": "^3.5.2",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@types/node": "^26.6.11",
+		"cf": "1.0.0",
 		"husky": "^9.1.7",
-		"lint-staged": "^16.2.7",
-		"prettier": "^3.8.1",
-		"prettier-plugin-svelte": "^3.4.1",
-		"svelte": "^5.50.0",
-		"svelte-check": "^4.3.6",
-		"typescript": "5.9.3",
-		"vite": "7.3.1",
-		"wrangler": "^4.63.0"
+		"lint-staged": "^17.7.0",
+		"svelte": "^5.60.2",
+		"svelte-check": "^4.7.9",
+		"typescript": "6.0.3",
+		"vite": "8.4.2"
 	},
 	"lint-staged": {
-		"*.{mjs,cjs,js,ts}": [
-			"eslint --fix --ext js,ts",
-			"prettier --write --log-level=warn \"**/*.{mjs,cjs,js,ts}\""
+		"!(*.tf|*.tfvars)": [
+			"biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
 		],
-		"*.{json,yml,yaml,md}": [
-			"prettier --write --log-level=warn \"**/*.{json,yml,yaml,md}\""
+		"*.{tf,tfvars}": [
+			"terraform fmt"
 		]
 	},
 	"engines": {
-		"node": ">=22.x"
+		"node": ">=26.x"
 	},
-	"packageManager": "yarn@4.12.0",
-	"volta": {
-		"node": "24.13.0"
-	}
+	"packageManager": "yarn@4.19.0"
 }

@@ -1,6 +1,9 @@
 import { loadBlobs } from './blobs';
 
-export async function setupButtonImage(id: string, prefix: string): Promise<void> {
+export async function setupButtonImage(
+	id: string,
+	prefix: string,
+): Promise<void> {
 	const element = document.getElementById(id) as HTMLImageElement | null;
 	if (!element) return;
 

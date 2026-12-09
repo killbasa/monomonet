@@ -1,5 +1,5 @@
 .svelte-kit/
-.wrangler/
+.cloudflare/
 .yarn/cache/
 .yarn/install-state.gz
 build/

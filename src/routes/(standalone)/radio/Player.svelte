@@ -1,9 +1,9 @@
 <script lang="ts">
-	import MuteIcon from '$components/icons/MuteIcon.svelte';
-	import PauseIcon from '$components/icons/PauseIcon.svelte';
-	import PlayIcon from '$components/icons/PlayIcon.svelte';
-	import UnmuteIcon from '$components/icons/UnmuteIcon.svelte';
 	import { onMount } from 'svelte';
+	import MuteIcon from '#components/icons/MuteIcon.svelte';
+	import PauseIcon from '#components/icons/PauseIcon.svelte';
+	import PlayIcon from '#components/icons/PlayIcon.svelte';
+	import UnmuteIcon from '#components/icons/UnmuteIcon.svelte';
 
 	let {
 		src,
@@ -116,7 +116,10 @@
 	});
 
 	function updateData(data: NowPlayingData): void {
-		if (data.np.station.listen_url != nowplaying?.np.station.listen_url && audio) {
+		if (
+			data.np.station.listen_url !== nowplaying?.np.station.listen_url &&
+			audio
+		) {
 			reloadAudioSrc();
 		}
 
@@ -168,7 +171,10 @@
 
 		// detect beats
 		await audio_ctx.audioWorklet.addModule('/radio/beat-detector-processor.js');
-		const beatDetector = new AudioWorkletNode(audio_ctx, 'beat-detector-processor');
+		const beatDetector = new AudioWorkletNode(
+			audio_ctx,
+			'beat-detector-processor',
+		);
 		beatDetector.port.onmessage = (event) => {
 			//console.log('BeatDetector message:', event.data);
 			if (event.data === 'beat') {
@@ -203,10 +209,13 @@
 		evtSource.onmessage = (event) => {
 			const data = JSON.parse(event.data) as SSEUpdate | SSEConnect;
 
-			if ('pub' in data) {
-				updateData(data.pub!.data);
+			if ('pub' in data && data.pub) {
+				updateData(data.pub.data);
 			} else if ('connect' in data) {
-				updateData(data.connect.subs[`station:${station}`].publications.slice(-1)[0].data);
+				updateData(
+					data.connect.subs[`station:${station}`].publications.slice(-1)[0]
+						.data,
+				);
 			} else {
 				// console.warn('Unknown SSE data format:', data);
 			}
@@ -226,6 +235,7 @@
 </script>
 
 <div class="player">
+	<!-- biome-ignore lint/a11y/useMediaCaption: whatever -->
 	<audio bind:this={audio} crossorigin="anonymous"></audio>
 
 	<div class="player-nowplaying">
@@ -233,10 +243,10 @@
 		{#if nowplaying}
 			<div class="nowplaying-info">
 				<div class="nowplaying-info-top">
-					<div class="nowplaying-title">{nowplaying.np.now_playing.song.title}</div>
-					<div class="nowplaying-duration">
-						{elapsedText} / {durationText}
+					<div class="nowplaying-title">
+						{nowplaying.np.now_playing.song.title}
 					</div>
+					<div class="nowplaying-duration">{elapsedText} / {durationText}</div>
 				</div>
 				{#if nowplaying.np.listeners.total > 1}
 					<div class="nowplaying-listeners">
@@ -248,8 +258,13 @@
 	</div>
 
 	<div class="player-controls">
-		<button onclick={togglePlay}>
-			<svg viewBox="0 0 24 24" fill="currentColor" focusable="false" aria-hidden="true">
+		<button type="button" onclick={togglePlay}>
+			<svg
+				viewBox="0 0 24 24"
+				fill="currentColor"
+				focusable="false"
+				aria-hidden="true"
+			>
 				<!-- just steal the icons from the old embed for now -->
 				{#if playing}
 					<PauseIcon />
@@ -261,6 +276,7 @@
 
 		<div>
 			<button
+				type="button"
 				onclick={() => {
 					if (volume === 0) {
 						volume = previousVolume;

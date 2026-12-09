@@ -1,8 +1,10 @@
 import { stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import type { FileItem, ResolvedFileItem } from '$components/types';
+import type { FileItem, ResolvedFileItem } from '#components/types.js';
 
-export const getFileEntries = async (items: FileItem[]): Promise<ResolvedFileItem[]> => {
+export const getFileEntries = async (
+	items: FileItem[],
+): Promise<ResolvedFileItem[]> => {
 	return await Promise.all(
 		items.map(async (item) => {
 			if (item.type === 'directory') {
@@ -26,5 +28,5 @@ const formatBytes = (bytes: number): string => {
 	const k = 1024;
 	const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
 	const i = Math.floor(Math.log(bytes) / Math.log(k));
-	return Number.parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+	return `${Number.parseFloat((bytes / k ** i).toFixed(2))} ${sizes[i]}`;
 };

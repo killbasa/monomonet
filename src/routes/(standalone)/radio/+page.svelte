@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Player from './Player.svelte';
 	import { onMount } from 'svelte';
+	import Player from './Player.svelte';
 
 	let id = 0;
 	let showCredits = $state(false);
@@ -127,22 +127,31 @@
 	<div class="card" style="position: absolute; top: 1rem; left: 1rem;">
 		<div style="display: flex; gap: 0.5rem;">
 			<a href="/">home</a>
-			<a href="https://www.youtube.com/@monomonet" target="_blank">mono's channel</a>
+			<a href="https://www.youtube.com/@monomonet" target="_blank"
+				>mono's channel</a
+			>
 		</div>
 	</div>
 
 	<div class="card">
-		<Player src="https://radio.killbasa.com" station="monomonet" onbeat={onBeat} />
+		<Player
+			src="https://radio.killbasa.com"
+			station="monomonet"
+			onbeat={onBeat}
+		/>
 
 		<div style="display: flex; gap: 0.5rem; padding-top: 1rem;">
-			<button class="btn" onclick={createFlyingMono}>flop</button>
-			<button class="btn" onclick={explode}>explode</button>
-			<button class="btn" onclick={toggleCredits}>credits</button>
+			<button type="button" class="btn" onclick={createFlyingMono}>flop</button>
+			<button type="button" class="btn" onclick={explode}>explode</button>
+			<button type="button" class="btn" onclick={toggleCredits}>credits</button>
 		</div>
 	</div>
 
 	{#if showCredits}
-		<div class="card" style="position: absolute; top: 1rem; right: 1rem; width: 300px;">
+		<div
+			class="card"
+			style="position: absolute; top: 1rem; right: 1rem; width: 300px;"
+		>
 			<h2 style="margin: 0;">credits</h2>
 
 			<p>happy 2 year anniversary mono :&rpar;</p>
@@ -159,7 +168,9 @@
 				</ul>
 			</div>
 
-			<a href="https://github.com/killbasa/monomonet" target="_blank">source code</a>
+			<a href="https://github.com/killbasa/monomonet" target="_blank"
+				>source code</a
+			>
 		</div>
 	{/if}
 </div>
